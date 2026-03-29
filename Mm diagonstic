@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM Diagnostic</title>
+
+<style>
+body {
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:#f0fff4;
+}
+
+/* Header */
+header {
+  background:#065f46;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 20px;
+}
+
+header img {
+  height:50px;
+}
+
+nav a {
+  color:white;
+  margin:10px;
+  text-decoration:none;
+}
+
+/* Hero */
+.hero {
+  background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('lab1.jpg');
+  height:400px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  text-align:center;
+}
+
+.hero h1 {
+  font-size:40px;
+}
+
+/* Section */
+.section {
+  padding:40px;
+  text-align:center;
+}
+
+.cards {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+
+.card {
+  background:white;
+  padding:20px;
+  width:250px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card:hover {
+  transform:scale(1.05);
+}
+
+/* Form */
+input, button {
+  padding:10px;
+  margin:10px;
+  width:80%;
+}
+
+button {
+  background:#10b981;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+
+/* Gallery */
+.gallery img {
+  width:30%;
+  border-radius:10px;
+  margin:10px;
+}
+
+/* Footer */
+footer {
+  background:#065f46;
+  color:white;
+  padding:20px;
+}
+
+/* WhatsApp */
+.whatsapp {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:15px;
+  border-radius:50%;
+  text-decoration:none;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <img src="logo.jpg">
+  </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#services">Services</a>
+    <a href="#book">Book</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Accurate • Caring • Instant</h1>
+    <p>MM Diagnostic - Trusted Lab in Cuttack</p>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Full Body Checkup</h3>
+      <p>Complete health packages</p>
+    </div>
+    <div class="card">
+      <h3>Home Collection</h3>
+      <p>Sample from your home</p>
+    </div>
+  </div>
+</section>
+
+<section class="section gallery">
+  <h2>Our Lab</h2>
+  <img src="lab1.jpg">
+  <img src="lab2.jpg">
+  <img src="lab3.jpg">
+</section>
+
+<section class="section" id="book">
+  <h2>Book a Test</h2>
+  <input id="name" placeholder="Name"><br>
+  <input id="phone" placeholder="Phone"><br>
+  <input id="test" placeholder="Test"><br>
+  <button onclick="book()">Book via WhatsApp</button>
+</section>
+
+<section class="section">
+  <h2>Download Report</h2>
+  <input id="reportId" placeholder="Enter ID">
+  <button onclick="downloadReport()">Download</button>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact</h2>
+  <p>Near Tejas Hospital, Ranihat, Cuttack</p>
+  <p>📞 9040351635 / 9937955620</p>
+  <p>⏰ 9AM - 8PM (Mon-Sun)</p>
+</section>
+
+<footer>
+  <p>© MM Diagnostic</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919040351635">💬</a>
+
+<script>
+function book(){
+  let name=document.getElementById('name').value;
+  let phone=document.getElementById('phone').value;
+  let test=document.getElementById('test').value;
+
+  let msg=`Hello MM Diagnostic,%0AName: ${name}%0APhone: ${phone}%0ATest: ${test}`;
+  window.open(`https://wa.me/919040351635?text=${msg}`);
+}
+
+function downloadReport(){
+  let id=document.getElementById('reportId').value;
+  alert("Report download for ID: "+id+" (Demo)");
+}
+</script>
+
+</body>
+</html>
